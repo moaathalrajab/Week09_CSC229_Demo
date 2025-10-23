@@ -8,6 +8,9 @@ import java.util.LinkedList;
 /**
  *
  * @author MoaathAlrajab
+ * @author Ronald Levantini
+ * DATE: 20251023
+ * DESC: Methods for the solution method in driver class 'Main'
  */
 public class Homework09 {
     
@@ -32,13 +35,28 @@ What is the value of the first triangle number to have over one hundred divisors
     
     */
 
+    /**
+     * recursiveSum</p>
+     *   n
+     *   ∑(n - i)
+     * i = 0
+     * @param n number from which the triangle number is derived
+     * @return a recursive sum
+     */
     public static int recursiveSum(int n) {
+        //base case
         if(n == 0)
             return 0;
         else
             return n + recursiveSum(n - 1);
     }
 
+    /**
+     * divisorList</p>
+     *
+     * @param n a number
+     * @return list of the 'n' divisors
+     */
     public static LinkedList<Integer> divisorList(int n) {
         LinkedList<Integer> list = new LinkedList<Integer>();
         for (int i = 1; i <= n; ++i) {
@@ -49,6 +67,11 @@ What is the value of the first triangle number to have over one hundred divisors
         return list;
     }
 
+    /**
+     * divisorCount</p>
+     * @param n a number
+     * @return a divisor count for 'n'
+     */
     public static int divisorCount(int n) {
         LinkedList<Integer> list = divisorList(n);
         return list.size();
